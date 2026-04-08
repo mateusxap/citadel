@@ -1,0 +1,29 @@
+{
+  "sensors": [
+    { "name": "sensor1", "rule": "Датчик 1" },
+    { "name": "sensor2", "rule": "Датчик 2" }
+  ],
+  "rules": [
+    {
+      "name": "state",
+      "type": "bool",
+      "rule": "Состояние:\\s*(.*)",
+      "true": "включен",
+      "false": "выключен"
+    },
+    {
+      "name": "temp",
+      "type": "float",
+      "rule": "Температура:\\s*([+-]?[0-9]+(?:[\\.,][0-9]+)?)"
+    },
+    {
+      "name": "speed",
+      "type": "speed",
+      "rule": "Скорость:\\s*([+-]?[0-9]+(?:[\\.,][0-9]+)?)\\s*([A-Za-z]+(?:bit)?)/s"
+    }
+  ],
+  "extractors": [
+    { "sensor": "sensor1", "rules": ["temp", "speed"] },
+    { "sensor": "sensor2", "rules": ["state", "speed"] }
+  ]
+}
